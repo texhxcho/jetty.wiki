@@ -73,3 +73,22 @@ web.xml
 * https://wiki.eclipse.org/Jetty/Howto/Configure_JNDI_Datasource
 
 * spring profile 로 구분하는 방법 : https://www.lesstif.com/pages/viewpage.action?pageId=18220309
+
+
+
+
+일반적인 JNDI 설정  
+
+%TOMCAT_HOME%/conf/server.xml 에 설정함
+~~~
+    <GlobalNamingResources>
+<Resource name="jdbc/my_app" auth="Container" type="javax.sql.DataSource" driverClassName="com.mysql.jdbc.Driver" maxIdle="30" maxActive="100" maxWait="10000" username="root" password="test" validationQuery="SELECT 1" testOnBorrow="true" testWhileIdle="true" timeBetweenEvictionRunsMillis="10000" minEvictableIdleTimeMillis="60000" url="jdbc:mysql://localhost:3306/DEV_DB?characterEncoding=utf8&amp;useUnicode=true&amp;noAccessToProcedureBodies=true"/>
+    </GlobalNamingResources>
+~~~
+
+그리고 Spring bean 설정
+~~~
+<bean id=“dataSource” class=“org.springframework.jndi.JndiObjectFactoryBean”>
+        <property name=“jndiName” value=“java:/comp/env/jdbc/my_app” />
+    </bean>
+~~~
