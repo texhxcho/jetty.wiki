@@ -66,3 +66,8 @@ web.xml
   </resource-ref>
 </web-app>
 ~~~
+
+* https://www.mkyong.com/maven/maven-jetty-plugin-examples/
+* https://wiki.eclipse.org/Jetty/Howto/Configure_JNDI_Datasource
+
+* spring profile 로 구분하는 방법 : https://www.lesstif.com/pages/viewpage.action?pageId=18220309
