@@ -1,5 +1,7 @@
 Welcome to the jetty wiki!
 
+Jetty JNDI 설정 방법
+
 pom.xml 에 아래 추가
 ~~~
  <build> 
